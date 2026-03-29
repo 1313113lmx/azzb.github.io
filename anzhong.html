@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安中早报 - 往期报纸大全</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2d8cf0;
+            padding-bottom: 15px;
+        }
+        .header h1 {
+            color: #2d8cf0;
+            font-size: 28px;
+        }
+        .header p {
+            color: #666;
+            margin-top: 5px;
+        }
+        .upload-area {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px dashed #ccc;
+        }
+        .upload-area input {
+            margin: 10px 0;
+            padding: 5px;
+        }
+        .file-list {
+            margin-top: 20px;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .file-item:hover {
+            background: #f8f9fa;
+        }
+        .file-name {
+            font-size: 16px;
+            color: #333;
+        }
+        .download-btn {
+            background: #2d8cf0;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .download-btn:hover {
+            background: #1a73d9;
+        }
+        .empty-tip {
+            text-align: center;
+            color: #999;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>安中早报</h1>
+            <p>往期报纸大全 · 文档归档 · 随时查阅</p>
+        </div>
+
+        <!-- 文档上传区域 -->
+        <div class="upload-area">
+            <h3>📁 上传Word文档</h3>
+            <input type="file" id="fileInput" accept=".doc,.docx">
+            <p>支持格式：.doc / .docx，上传后自动加入列表</p>
+        </div>
+
+        <!-- 文档列表 -->
+        <h3 style="margin:20px 0;color:#333;">📰 往期报纸列表</h3>
+        <div class="file-list" id="fileList">
+            <div class="empty-tip">暂无文档，请上传Word文件</div>
+        </div>
+    </div>
+
+    <script>
+        // 文档上传与展示功能
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+
+            // 清空空提示
+            fileList.innerHTML = '';
+
+            // 创建文件项
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+
+            // 文件名称
+            const fileName = document.createElement('div');
+            fileName.className = 'file-name';
+            fileName.textContent = file.name;
+
+            // 下载按钮
+            const downloadBtn = document.createElement('a');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.href = URL.createObjectURL(file);
+            downloadBtn.download = file.name;
+            downloadBtn.textContent = '下载文档';
+
+            // 拼接
+            fileItem.appendChild(fileName);
+            fileItem.appendChild(downloadBtn);
+            fileList.appendChild(fileItem);
+        });
+    </script>
+</body>
+</html>
